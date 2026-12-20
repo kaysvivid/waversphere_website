@@ -4,11 +4,21 @@
     src: url(Sora/Sora-VariableFont_wght.ttf);
 }
 
+@font-face {
+    font-family: erode;
+    src: url(/Erode_Complete/Fonts/TTF/Erode-Variable.ttf);
+}
+
+@font-face {
+    font-family: sentient;
+    src: url(Sentient_Complete/Fonts/TTF/Sentient-Variable.ttf);
+}
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: sora;
+    font-family: erode;
     cursor: crosshair;
     user-select: none;
 }
@@ -21,11 +31,12 @@ body {
     display: flex;
     flex-direction: column;
     font-size: 2vh;
-    text-align: left;
+    text-align: center;
     align-items: center;
     justify-content: center;
     color: white;
     height: 100vh;
+    padding: 5vw;
 }
 
 .intro {
@@ -64,20 +75,25 @@ body {
 }
 
 .content-overlay {
-    position: relative;
+    position: sticky;        
+    top: 0;              
     z-index: 2; 
     margin-top: -100vh; /* Zieht den Content hoch, damit er direkt über dem ersten Bild startet */
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: space-around;
+    justify-content: center;
     text-align: center;
-    height: 82%; 
+    height: 100vh;
     padding: 20px;
     max-width: 100vw;
+    pointer-events: none;
 }
 
 .info-box {
+position: absolute;            
+    opacity: 0;                  
+    transition: opacity 0.3s ease; 
     color: white;
     padding: 30px;
     border-radius: 12px;
@@ -87,6 +103,8 @@ body {
 
 .h1waversphere {
     color: white;
+    display: flex;
+    justify-content: center;
     font-size: 9vw;
     backdrop-filter: blur(2px);
     border-radius: 12px;
@@ -135,11 +153,51 @@ h2 {
 
 }
 
+.info-box.active {
+    opacity: 1;
+}
+
+@supports (animation-timeline: view()) { /*einblendung und aublendung von blob*/
+    .intro {
+        view-timeline: --intro block;
+    }
+
+    .img-container {
+        animation: blob-fade linear both;
+        animation-timeline: --intro;
+        animation-range: contain 0% contain 100%;
+    }
+}
+
+@keyframes blob-fade {
+    0%   { opacity: 0; }
+    6%   { opacity: 1; }
+    94%  { opacity: 1; }
+    100% { opacity: 0; }
+}
+
+.word { /*Wörter werden erstmal ausgeblendet um dann eingeblendet zu werden*/
+    opacity: 0;
+    transition: opacity 0.8s ease;
+}
+
+.word.show {
+    opacity: 1;
+}
+
+.before-intro .word { /*erste animation ist ohne scrollen damit kein schwarzer screen ist*/
+    transition: none;
+    animation: word-speak 0.9s ease forwards;
+    animation-delay: calc(var(--i) * 0.1s);
+}
+
+@keyframes word-speak {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
 @media (max-width: 1000px) {
 
-    .body {
-        max-width: 90vw;
-    }
 
     h2 {
         font-size: 6vw;
