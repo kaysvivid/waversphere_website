@@ -4,13 +4,13 @@ document.addEventListener("DOMContentLoaded", () => { //DOMContentLoaded wartet 
     const totalFrames = angryFrames.length; //alle bilder sind unter angry, is einfacher unbd zu spät gemerkt um es zu ändern
 
     const infoBoxes = document.querySelectorAll(".info-box");
-    const boxRanges = [
-        [6, 17],    // angry1–22 (Index 0–21) -> STOP
-        [27, 38],   // annoyed23–44 (Index 22–43) -> HALT
-        [49, 59],   // bluey45–65 (Index 44–64) -> YOU MAKE ME NERVOUS
-        [70, 79],   // happy66–85 (Index 65–84) -> DO YOU WANT TO KNOW ME?
-        [90, 99],   // lovey86–105 (Index 85–104) -> YOU'RE LOVELY
-        [109, 117]  // neutral106–126 (Index 105–125) -> I FEEL WHOLE
+    const boxRanges = [ //pixelwerte von wo bis ow
+        [6, 17],
+        [27, 38],   
+        [49, 59],
+        [70, 79],   
+        [90, 99],
+        [109, 117]  
     ];
 
     function updateAnimationOnScroll() {
@@ -54,8 +54,7 @@ document.addEventListener("DOMContentLoaded", () => { //DOMContentLoaded wartet 
         }
     }
 
-    // NEU: Wörter in <span> verpacken (behält alle <br>-Tags bei)
-    function wrapWords(element) {
+    function wrapWords(element) { 
         Array.from(element.childNodes).forEach((node) => {
             if (node.nodeType === Node.TEXT_NODE) {
                 const parts = node.textContent.split(/(\s+)/);
@@ -91,7 +90,7 @@ document.addEventListener("DOMContentLoaded", () => { //DOMContentLoaded wartet 
     scrollTextSections.forEach(wrapWords);
 
     function updateTextReveal() {
-        const start = window.innerHeight * 0.85; // Startet, sobald Abschnitt unten ins Bild kommt
+        const start = window.innerHeight * 0.5; // Startet, sobald Abschnitt unten ins Bild kommt
         const end = window.innerHeight * 0.15;   // Fertig, bevor der Anfang oben verschwindet
 
         scrollTextSections.forEach((section) => {
