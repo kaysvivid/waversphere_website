@@ -1,17 +1,7 @@
 
 @font-face {
-    font-family: sora;
-    src: url(Sora/Sora-VariableFont_wght.ttf);
-}
-
-@font-face {
     font-family: erode;
     src: url(/Erode_Complete/Fonts/TTF/Erode-Variable.ttf);
-}
-
-@font-face {
-    font-family: sentient;
-    src: url(Sentient_Complete/Fonts/TTF/Sentient-Variable.ttf);
 }
 
 * {
@@ -54,24 +44,14 @@ body {
     z-index: 1; 
 }
 
-.angry {
+.scroll-video {
     position: absolute;
     top: 0;
     left: 0;
     width: 100%;
     height: 100%;
-    opacity: 0; 
+    object-fit: cover;
     pointer-events: none;
-}
-
-.angry.active {
-    opacity: 1;
-}
-
-.angry img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover; 
 }
 
 .content-overlay {

@@ -1,16 +1,16 @@
 document.addEventListener("DOMContentLoaded", () => { //DOMContentLoaded wartet bis HTML syncrhonisiert ist und nicht ob Elemente geladet sind
     const introSection = document.querySelector(".intro");
-    const angryFrames = document.querySelectorAll(".angry");
-    const totalFrames = angryFrames.length; //alle bilder sind unter angry, is einfacher unbd zu spät gemerkt um es zu ändern
+    const video = document.querySelector(".scroll-video"); 
 
+    
     const infoBoxes = document.querySelectorAll(".info-box");
-    const boxRanges = [ //pixelwerte von wo bis ow
-        [6, 17],
-        [27, 38],   
-        [49, 59],
-        [70, 79],   
-        [90, 99],
-        [109, 117]  
+    const boxRanges = [
+        [0.06, 0.14], 
+        [0.21, 0.30], 
+        [0.39, 0.47], 
+        [0.56, 0.63], 
+        [0.71, 0.79], 
+        [0.86, 0.93]  
     ];
 
     function updateAnimationOnScroll() {
@@ -21,40 +21,38 @@ document.addEventListener("DOMContentLoaded", () => { //DOMContentLoaded wartet 
 
         const maxScrollPixels = introSection.offsetHeight - window.innerHeight; //Gesamthöhe - Bildschirmhöhe
 
-        if (scrolledPixels >= 0 && scrolledPixels <= maxScrollPixels) { //guckt ob noch gezählt werden muss; inwiefern die animierten frames nötig sind
-            
-            const pixelsPerFrame = maxScrollPixels / totalFrames; // wieviel pixel pro bild
-            
-            let currentIndex = Math.floor(scrolledPixels / pixelsPerFrame);
+        if (scrolledPixels >= 0 && scrolledPixels <= maxScrollPixels) { //guckt ob noch gezählt werden muss
+            const progress = maxScrollPixels > 0 ? scrolledPixels / maxScrollPixels : 0; // Wert zwischen 0 und 1
 
-            if (currentIndex >= totalFrames) {
-                currentIndex = totalFrames - 1; //damit es nicht unendlich scrolled
+            if (video.readyState >= 1 && isFinite(video.duration) && video.duration > 0) {
+                const targetTime = progress * video.duration;
+                if (Math.abs(video.currentTime - targetTime) > 0.01) {
+                    video.currentTime = targetTime;
+                }
             }
 
-            angryFrames.forEach((frame, index) => {
-
-                if (index === currentIndex) {
-                    frame.classList.add("active");
-
-                } else {
-                    frame.classList.remove("active");
-                }
-            });
-
-            infoBoxes.forEach((box, index) => { //Infobox bleibt in der Mitte des jeweiligen Abschnittes stehen
+            infoBoxes.forEach((box, index) => {
                 const [start, end] = boxRanges[index];
-                if (currentIndex >= start && currentIndex <= end) {
+                if (progress >= start && progress <= end) {
                     box.classList.add("active");
                 } else {
                     box.classList.remove("active");
                 }
             });
         } else {
-            infoBoxes.forEach((box) => box.classList.remove("active")); //boxen werden außerhalb von intro ausgelendet
+            if (video.readyState >= 1 && isFinite(video.duration) && video.duration > 0) {
+                video.currentTime = scrolledPixels < 0 ? 0 : video.duration;
+            }
+            infoBoxes.forEach((box) => box.classList.remove("active"));
         }
     }
 
-    function wrapWords(element) { 
+    video.addEventListener("loadedmetadata", () => {
+        video.pause();
+        updateAnimationOnScroll();
+    });
+
+    function wrapWords(element) {
         Array.from(element.childNodes).forEach((node) => {
             if (node.nodeType === Node.TEXT_NODE) {
                 const parts = node.textContent.split(/(\s+)/);
@@ -76,7 +74,7 @@ document.addEventListener("DOMContentLoaded", () => { //DOMContentLoaded wartet 
         });
     }
 
-    const beforeIntro = document.querySelector(".before-intro"); //Before Intro animation ohne scrollen
+    const beforeIntro = document.querySelector(".before-intro");
     if (beforeIntro) {
         wrapWords(beforeIntro);
         beforeIntro.querySelectorAll(".word").forEach((word, i) => {
@@ -84,13 +82,14 @@ document.addEventListener("DOMContentLoaded", () => { //DOMContentLoaded wartet 
         });
     }
 
-    const scrollTextSections = document.querySelectorAll( //welche divs gescrolled eingeblendet werden sollen
+    // NEU: diese Bereiche beim Scrollen Wort für Wort einblenden
+    const scrollTextSections = document.querySelectorAll(
         ".h1waversphere, .after-intro, .about-project, .installation, .wip"
     );
     scrollTextSections.forEach(wrapWords);
 
     function updateTextReveal() {
-        const start = window.innerHeight * 0.5; // Startet, sobald Abschnitt unten ins Bild kommt
+        const start = window.innerHeight * 0.85; // Startet, sobald Abschnitt unten ins Bild kommt
         const end = window.innerHeight * 0.15;   // Fertig, bevor der Anfang oben verschwindet
 
         scrollTextSections.forEach((section) => {
