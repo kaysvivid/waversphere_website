@@ -11,6 +11,7 @@
     font-family: erode;
     cursor: crosshair;
     user-select: none;
+    scroll-behavior: smooth;
 }
 
 body {
@@ -99,8 +100,6 @@ h2 {
     background: #000000;
     color: white;
     display: flex;
-    align-items: center;
-    justify-content: center;
     padding: 1vw;
 }
 
@@ -111,8 +110,12 @@ h2 {
     flex-direction: column;
     color: white;
     margin: 10%;
-    text-align: justify;
-    
+    text-align: justify;    
+}
+
+p {
+    font-size: 20px;
+
 }
 
 .installation {
@@ -120,9 +123,11 @@ h2 {
     background-color: #000000;
     color: white;
     margin: 10%;
+    text-align: justify;
 
 
 }
+
 
 .wip {
     height: 100vh;

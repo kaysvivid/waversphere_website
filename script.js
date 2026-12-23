@@ -5,12 +5,14 @@ document.addEventListener("DOMContentLoaded", () => { //DOMContentLoaded wartet 
     
     const infoBoxes = document.querySelectorAll(".info-box");
     const boxRanges = [
-        [0.06, 0.14], 
-        [0.21, 0.30], 
-        [0.39, 0.47], 
-        [0.56, 0.63], 
-        [0.71, 0.79], 
-        [0.86, 0.93]  
+        [0.03, 0.12], 
+        [0.16, 0.24], 
+        [0.30, 0.37], 
+        [0.42, 0.48], 
+        [0.51, 0.62], 
+        [0.65, 0.74],
+        [0.79, 0.85],
+        [0.89, 1.02] 
     ];
 
     function updateAnimationOnScroll() {
