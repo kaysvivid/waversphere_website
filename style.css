@@ -1,7 +1,8 @@
 
 @font-face {
     font-family: erode;
-    src: url(/Erode_Complete/Fonts/WEB/fonts/Erode-Regular.woff2);
+    src: url(/Erode_Complete/Fonts/WEB/fonts/Erode-Variable.woff2) format('woff2');
+    font-display: swap;
 }
 
 * {
