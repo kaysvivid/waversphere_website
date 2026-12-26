@@ -12,10 +12,10 @@
         <source src="background_noise.wav" type="audio/mpeg">
     </audio>
 
-<button id="music-btn"></button>
+<button id="music-btn" aria-label="musik an oder aus"></button>
 
     <div class="before-intro">
-        <h1>i always thought emotions were clear for everyone <br><br> </h1>
+        <h1>i always thought emotions were clear for everyone</h1>
         <h2>but what if you give a new being emotions? <br> is it still clear what everything means?</h2>
     </div>
     <h1 class="h1waversphere">WAVERSPHERE</h1>
@@ -74,38 +74,46 @@
 
     <div class="after-intro">
     <h2>do you see the emotions?</h2>
-    <h2><br><br><br> <br> <br>or does it make no sense?</h2>
+    <h2><br><br><br><br>or does it make no sense?</h2>
 </div>
 
-<div class="about-project">
+<div class="about-project text-section"> <!-- 2.class um layout zu bearbeiten -->
     <h2>emotions are a complicated thing to recreate. we all see them differently. </h2>
     <h3>the survey</h3>
-        <p> <br> <br>In our survey, we presented various forms of the "Sphere" to a range of participants, asking them to map these forms onto different emotional scales. For this, we used earlier iterations of the forms, as the initial purpose of the survey was to refine the shapes to better align with specific emotions—aiming to make them universally intelligible.<br>However, even when incorporating colour psychology [1] and various dimensional emotion models [2] approaches intended to imbue the forms with pre-existing emotional associations—we realized that such meanings would never be entirely intuitive for the general public. Consequently, this survey led to a new understanding of the project: attempting to "fine-tune" the forms to match specific, known emotions actually undermines the very concept of creating a *new* emotion. The compelling aspect of this interaction is that participants must first categorize the emotions through their own hand gestures, deciding for themselves how they wish to employ and interpret them. <br><br><br>
-  </p>
-        <img class="infographic" src="as.png" alt="">
-        <p>example</p>
+        <p>In our survey, we presented various forms of the "Sphere" to a range of participants, asking them to map these forms onto different emotional scales. For this, we used earlier iterations of the forms, as the initial purpose of the survey was to refine the shapes to better align with specific emotions—aiming to make them universally intelligible</p>
+        <p>However, even when incorporating colour psychology and various dimensional emotion models approaches intended to imbue the forms with pre-existing emotional associations—we realized that such meanings would never be entirely intuitive for the general public. Consequently, this survey led to a new understanding of the project: attempting to "fine-tune" the forms to match specific, known emotions actually undermines the very concept of creating a *new* emotion. The compelling aspect of this interaction is that participants must first categorize the emotions through their own hand gestures, deciding for themselves how they wish to employ and interpret them.</p>
 </div>
 
-<div class="installation">
-    <br>
+<div class="installation text-section">
     <h2>the installation</h2>
     <h3>construction and thought process</h3>
-        <p><br><br>three layers of thin fabric being strung up in a frame and a beamer who illuminates them. through that, the waversphere looks like its floating in mid air without being held by anything. a small tablet in front of the fabrics which shows a rotating hand with a little button for help. <br> why like that? <br> the idea of waversphere is that you can interact with a new being where you don't know what it wants from you. my question was from the beginning: can you feel empathy with it, even if the emotions are not clear and will you develop a connection to it?</p>
-      <!--   <img class="installation-img" src="Desktop - 5.png" alt=""> -->
-        <p>while i created this emotions, i wanted to have simple queues which could be understand by everyone such as colour or sound. the real problem began with the different formats. <br>how can you create emotions through a point cloud sphere without writing an emotion next to it?</p>
+    <p>Three thin layers of tulle are attached to a frame and illuminated by a projector. A small webcam is positioned at the top right of the frame, facing the viewer. In front of it is a small column, from which a hand emerges. 
+    <p>But why this setup? </p>
+    <p>Everything stems from my initial question: can you feel a sense of empathy even when you cannot clearly identify the emotions involved?</p>
+    <p>The thin layers make it look as if the waversphere is floating in the air, almost holographic. The camera is mounted on top of the frame so that the viewers don't notice it. The small column in front is there to conceal the projector and music box so that they are not noticeable to the viewer and to give the viewer a hint as to how to interact with the creature.</p>
+    <p>The idea behind the Waversphere is that you are interacting with a new being where you don't know what it wants from you. The audience should interact with him as they would interact with a person: opposite him and on equal terms. They should see what is triggered by them, what the consequence of their actions is. We initially considered placing a small screen in front, but we felt it was too distracting. So, what happens if you represent the very element intended for interaction as a 3D object instead?</p>
 </div>
 
-
-<div class="wip">
-<h2>but how does it work?</h2>
-<h3>and why did i choose this?</h3>
-<p><br><br><br>i worked with a program named touchdesigner and used add ons such as mediapipe and classifier from torin blankensmith. <br>with these two add ons i used machine learning to get the specific hand gestures i wanted</p>
-<p><br><br><br>the different forms, colors and noises where made through a lot of stuff from touchdesigner which i will include later and not today</p>
+<div class="wip text-section">
+    <h2>but how does it work?</h2>
+    <h3>touchdesigner and the sphere</h3>
+    <p>We worked with a program called TouchDesigner. Touchdesigner is a node-based real-time development environment from Derivative that enables the creation of visual media, live visuals, and interactive installations.</p> <img class="td-img" src="touchdesigner.png" alt="">
+    <p>In the process, we discovered an open-source plugin called MediaPipe, which allows for the use of real-time computer vision and machine learning models within TouchDesigner. With another plugin called classifier, it was possible to train your own hand data. <br>
+    In TouchDesigner, we created various emotional states by applying "Noise," "Bloom," and "Color" nodes to a sphere. We created the soundscape using our own recordings in PauLXStretch and Reaper, and also added it as nodes. Except for the soundscape of the lovely shape, which we got from freesound.org.</p>
+    <p>But why use TouchDesigner and why a Sphere?</p>
+    <p>We wanted to create something interactive, something that combines technology and design and actively involves the audience. We had previously worked extensively with Arduino and Raspberry Pi, but TouchDesigner offered a way to consolidate everything we wanted to achieve into a single program.</p>
+    <p>The decision to use Sphere was relatively simple. We wanted to use a form where even the smallest changes are immediately noticeable, something that feels organic and is malleable without having to completely change the format.</p>
 </div>
 
-<div class="impressium-co">
+<div class="end text-section">
+    <p>with everything that comes together it was made: an interactive installation with machine learning to test if people would get empathy with something, which they've never seen in their lifes.</p>
+</div>
+
+<footer class="footerend">
     <img class="ostfalia" src="Ostfalia_Logo_WBM_links_blau.png" alt="">
-</div>
+    <a class="Datenschutz" href="datenschutz.html" target="_blank">Datenschutz</a>
+    <a class="Impressum" href="impressum.html" target="_blank">Impressum</a>
+</footer>
 
     <script src="script.js"></script>    
 </body>

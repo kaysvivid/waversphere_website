@@ -1,26 +1,26 @@
 const btn = document.getElementById("music-btn");
 const audio = document.getElementById("bg-music");
 
+function updateMusicButton() {
+    btn.textContent = audio.paused ? '▷' : '❚❚'; //damit wir es nicht unten tausendmal erwähnen müssen
+}
+
 btn.addEventListener('click', () => {
             if (audio.paused) {
                 audio.play();
-                btn.textContent = '▷';
             } else {
                 audio.pause();
-                btn.textContent = '❚❚';
             }
+            updateMusicButton();
         });
 
-        // Versucht sofort zu starten (klappt, wenn der Browser es erlaubt)
+        // Versucht es sofort zu starten
         window.addEventListener('load', () => {
-            audio.play().then(() => {
-                btn.textContent = '▷';
-            }).catch(() => {
-                // Browser hat Autoplay blockiert -> startet beim ersten Klick irgendwo auf der Seite
+            audio.play().then(updateMusicButton).catch(() => {
+                // wenn browser naughty war wird es durch klick ausgelöst
                 document.addEventListener('click', function startOnFirstClick(e) {
                     if (e.target !== btn) {
-                        audio.play();
-                        btn.textContent = '▷';
+                        audio.play().then(updateMusicButton);
                     }
                 }, { once: true });
             });
@@ -29,22 +29,19 @@ btn.addEventListener('click', () => {
 document.addEventListener("DOMContentLoaded", () => { //DOMContentLoaded wartet bis HTML syncrhonisiert ist und nicht ob Elemente geladet sind
     const introSection = document.querySelector(".intro");
     const video = document.querySelector(".scroll-video"); 
-
-    
     const infoBoxes = document.querySelectorAll(".info-box");
     const boxRanges = [
-        [0.03, 0.12], 
+        [0.03, 0.12], //abstand wo die infoboxen auftauchen
         [0.16, 0.24], 
         [0.30, 0.37], 
         [0.42, 0.48], 
         [0.51, 0.62], 
         [0.65, 0.74],
         [0.79, 0.85],
-        [0.89, 1.02] 
+        [0.89, 1.12] 
     ];
 
     function updateAnimationOnScroll() {
-
         const rect = introSection.getBoundingClientRect(); //damit das intro auch am anfang anfängt mit pixel
         
         const scrolledPixels = -rect.top; //wenn rect.top negativ ist, hat die animaton angefangen und es wurde in intro reigescrolled
@@ -63,11 +60,7 @@ document.addEventListener("DOMContentLoaded", () => { //DOMContentLoaded wartet 
 
             infoBoxes.forEach((box, index) => {
                 const [start, end] = boxRanges[index];
-                if (progress >= start && progress <= end) {
-                    box.classList.add("active");
-                } else {
-                    box.classList.remove("active");
-                }
+                box.classList.toggle("active", progress >= start && progress <= end);
             });
         } else {
             if (video.readyState >= 1 && isFinite(video.duration) && video.duration > 0) {
@@ -112,30 +105,36 @@ document.addEventListener("DOMContentLoaded", () => { //DOMContentLoaded wartet 
         });
     }
 
-    // NEU: diese Bereiche beim Scrollen Wort für Wort einblenden
     const scrollTextSections = document.querySelectorAll(
-        ".h1waversphere, .after-intro, .about-project, .infographic, .installation, .wip"
+        ".h1waversphere, .after-intro, .text-section:not(.end)"
     );
     scrollTextSections.forEach(wrapWords);
 
+    const endsection = document.querySelector(".end");
+    if (endsection) wrapWords(endsection);
+
     function updateTextReveal() {
-        const start = window.innerHeight * 0.85; // Startet, sobald Abschnitt unten ins Bild kommt
-        const end = window.innerHeight * 0.15;   // Fertig, bevor der Anfang oben verschwindet
+       const triggerStart = window.innerHeight * 0.9; // Startet, sobald Abschnitt unten ins Bild kommt
+        
 
         scrollTextSections.forEach((section) => {
             const rect = section.getBoundingClientRect();
-            const progress = Math.min(1, Math.max(0, (start - rect.top) / (start - end)));
+            const scrollDistance = rect.height * 0.8 + window.innerHeight * 0.4;
+            const progress = Math.min(1, Math.max(0, (triggerStart - rect.top) / scrollDistance));
             const words = section.querySelectorAll(".word");
             const visibleCount = progress * words.length;
 
             words.forEach((word, i) => {
-                if (i < visibleCount) {
-                    word.classList.add("show");
-                } else {
-                    word.classList.remove("show");
-                }
+                word.classList.toggle("show", i < visibleCount);
             });
         });
+
+        if (endsection && endsection.getBoundingClientRect().top < triggerStart) {
+            endsection.querySelectorAll(".word").forEach((word, i) => {
+                word.style.transitionDelay = '${i * 0.08}s';
+                word.classList.add("show");
+            })
+        }
     }
 
     window.addEventListener("scroll", () => {

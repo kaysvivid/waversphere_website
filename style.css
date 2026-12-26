@@ -8,14 +8,19 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: erode;
+    font-family: erode; /*find a backup font*/
     cursor: crosshair;
     user-select: none;
+}
+
+html {
     scroll-behavior: smooth;
 }
 
 body {
     background-color: #000000;
+    color: white;
+    overflow-x: hidden;
 }
 
 #music-btn {
@@ -30,7 +35,6 @@ body {
     background-color: #131313;
     color: #fff;
     font-size: 20px;
-    cursor: pointer;
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
     display: flex;
     align-items: center;
@@ -45,20 +49,26 @@ body {
 .before-intro {
     display: flex;
     flex-direction: column;
+    gap: 2.5rem;
     font-size: 2vh;
     text-align: center;
     align-items: center;
     justify-content: center;
-    color: white;
     height: 100vh;
     padding: 5vw;
 }
 
+.h1waversphere {
+    text-align: center;
+    font-size: 9vw;
+    backdrop-filter: blur(2px);
+    border-radius: 12px;
+    margin: 5vh 0;
+}
 .intro {
     position: relative;
     height: 6000px; /*introlänge*/
 }
-
 
 .img-container {
     position: sticky;
@@ -91,28 +101,21 @@ body {
     text-align: center;
     height: 100vh;
     padding: 20px;
-    max-width: 100vw;
     pointer-events: none;
 }
 
 .info-box {
-position: absolute;            
+    position: absolute;            
     opacity: 0;                  
     transition: opacity 0.3s ease; 
-    color: white;
     padding: 30px;
     border-radius: 12px;
-    max-width: 500px;
+    max-width: 600px;
     backdrop-filter: blur(2px);
 }
 
-.h1waversphere {
-    color: white;
-    display: flex;
-    justify-content: center;
-    font-size: 9vw;
-    backdrop-filter: blur(2px);
-    border-radius: 12px;
+.info-box.active {
+    opacity: 1;
 }
 
 h2 {
@@ -120,52 +123,75 @@ h2 {
 }
 
 .after-intro {
-    height: 100vh;
+    min-height: 100vh;
     background: #000000;
-    color: white;
     display: flex;
-    padding: 1vw;
+    flex-direction: row;           
+    justify-content: space-between; 
+    align-items: center;
+    gap: 5vw;
+    padding: 8%;
 }
 
-.about-project {
-    height: 100vh;
-    background-color: #000000;
+.after-intro h2:last-child {
+    text-align: right;
+}
+
+.text-section {
     display: flex;
     flex-direction: column;
-    color: white;
-    margin: 10%;
-    text-align: justify;    
+    gap: 2rem;
+    width: 85%;
+    max-width: 1200px;
+    margin: 20vh auto;
+    text-align: justify;
+    height: auto;
 }
 
 p {
     font-size: 20px;
-
+    line-height: 1.5;
 }
 
-.installation {
-    height: 100vh;
-    background-color: #000000;
+.td-img {
+    width: 100%;
+    height: auto;
+    margin: 2rem 0;
+}
+
+.end {
+    min-height: 60vh;
+    justify-content: center;
+    text-align: center;
+}
+
+.footerend {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    padding: 4vh 5%;
+    margin-top: 10vh;
+}
+
+.ostfalia {
+    width: 220px;
+    max-width: 30vw;
+    height: auto;
+}
+
+.footerend a {
     color: white;
-    margin: 10%;
-    text-align: justify;
+    text-decoration: none;
+    font-size: 1.1rem;
+    padding: 10px 15px;
+    transition: opacity 0.2s;
 }
 
-
-.wip {
-    height: 100vh;
-    background-color: #000000;
-    color: white;
-    margin: 10%;
+.footerend a:hover {
+    opacity: 0.5;
 }
 
-.ostfalia{
-    padding: 3%;
-    width: 30vw;
-}
-
-.info-box.active {
-    opacity: 1;
-}
 
 @supports (animation-timeline: view()) { /*einblendung und aublendung von blob*/
     .intro {
@@ -210,12 +236,65 @@ p {
 
 @media (max-width: 1000px) {
 
-
-    h2 {
-        font-size: 6vw;
-
+    .text-section {
+        width: 90%;
+        margin: 15vh auto;
+        text-align: left;
     }
 
+    .text-section h2, .after-intro h2 {
+        font-size: 7vw;
+    }
 
-    
+    .text-section h3 {
+        font-size: 5vw;
+    }
+
+    p {
+        font-size: 22px;
+        line-height: 1.55;
+    }
+
+    .info-box {
+        width: 90%;
+        padding: 20px;
+    }
+
+    .info-box h2 {
+        font-size: 6vw;
+    }
+
+    .info-box h3 {
+        font-size: 4.5vw;
+    }
+
+    .impressum-co {
+        padding: 5vh 5%;
+        gap: 10px;
+    }
+
+    .ostfalia {
+        width: 35vw;
+    }
+
+    .impressum-co button {
+        font-size: 0.95rem;
+        padding: 5px;
+    }
+    .after-intro {
+        flex-direction: column;
+        justify-content: center;
+        gap: 15vh;
+        padding: 0 8%;
+    }
+
+    .after-intro h2:first-child {
+        align-self: flex-start; 
+        text-align: left;
+    }
+
+    .after-intro h2:last-child {
+        align-self: flex-end;   
+        text-align: right;
+    }
 }
