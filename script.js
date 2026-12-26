@@ -1,3 +1,31 @@
+const btn = document.getElementById("music-btn");
+const audio = document.getElementById("bg-music");
+
+btn.addEventListener('click', () => {
+            if (audio.paused) {
+                audio.play();
+                btn.textContent = '▷';
+            } else {
+                audio.pause();
+                btn.textContent = '❚❚';
+            }
+        });
+
+        // Versucht sofort zu starten (klappt, wenn der Browser es erlaubt)
+        window.addEventListener('load', () => {
+            audio.play().then(() => {
+                btn.textContent = '▷';
+            }).catch(() => {
+                // Browser hat Autoplay blockiert -> startet beim ersten Klick irgendwo auf der Seite
+                document.addEventListener('click', function startOnFirstClick(e) {
+                    if (e.target !== btn) {
+                        audio.play();
+                        btn.textContent = '▷';
+                    }
+                }, { once: true });
+            });
+        });
+
 document.addEventListener("DOMContentLoaded", () => { //DOMContentLoaded wartet bis HTML syncrhonisiert ist und nicht ob Elemente geladet sind
     const introSection = document.querySelector(".intro");
     const video = document.querySelector(".scroll-video"); 
@@ -86,7 +114,7 @@ document.addEventListener("DOMContentLoaded", () => { //DOMContentLoaded wartet 
 
     // NEU: diese Bereiche beim Scrollen Wort für Wort einblenden
     const scrollTextSections = document.querySelectorAll(
-        ".h1waversphere, .after-intro, .about-project, .installation, .wip"
+        ".h1waversphere, .after-intro, .about-project, .infographic, .installation, .wip"
     );
     scrollTextSections.forEach(wrapWords);
 

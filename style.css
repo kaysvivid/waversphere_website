@@ -18,6 +18,30 @@ body {
     background-color: #000000;
 }
 
+#music-btn {
+    position: fixed;
+    z-index: 5;
+    bottom: 20px;
+    right: 20px;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    border: none;
+    background-color: #131313;
+    color: #fff;
+    font-size: 20px;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#music-btn:hover {
+    background-color: #ffffff;
+    color: #000000;
+}   
+
 .before-intro {
     display: flex;
     flex-direction: column;
@@ -124,8 +148,6 @@ p {
     color: white;
     margin: 10%;
     text-align: justify;
-
-
 }
 
 
@@ -134,8 +156,11 @@ p {
     background-color: #000000;
     color: white;
     margin: 10%;
+}
 
-
+.ostfalia{
+    padding: 3%;
+    width: 30vw;
 }
 
 .info-box.active {
@@ -180,6 +205,8 @@ p {
     from { opacity: 0; }
     to   { opacity: 1; }
 }
+
+
 
 @media (max-width: 1000px) {
 
