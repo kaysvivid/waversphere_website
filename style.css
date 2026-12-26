@@ -1,7 +1,7 @@
 
 @font-face {
     font-family: erode;
-    src: url('../Erode_Complete/Fonts/WEB/fonts/Erode-Variable.woff2') format('woff2');
+    src: url('../font/Erode-Variable.woff2') format('woff2');
     font-display: swap;
 }
 
@@ -9,7 +9,7 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: erode, IBM; /*find a backup font*/
+    font-family: erode, Arial, Helvetica, sans-serif; /*find a backup font*/
     cursor: crosshair;
     user-select: none;
 }
