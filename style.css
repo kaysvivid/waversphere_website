@@ -80,13 +80,10 @@ body {
     z-index: 1; 
 }
 
-.scroll-video {
-    position: absolute;
-    top: 0;
-    left: 0;
+#waversphere-canvas {
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    display: block;
     pointer-events: none;
 }
 
@@ -161,8 +158,39 @@ p {
 }
 
 .end {
-    min-height: 60vh;
-    justify-content: center;
+    position: relative;
+    height: 2000px;
+    margin: 20vh auto 0 auto;
+    width: 100%;
+    max-width: none;
+}
+
+.end-img-container {
+    position: sticky;
+    top: 0;
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+    z-index: 1;
+}
+
+#end-canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+    pointer-events: none;
+}
+
+.end-text {
+    position: sticky;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 2;
+    margin-top: -100vh; /* Zieht den Text über das Canvas */
+    width: 85%;
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
     text-align: center;
 }
 
@@ -236,6 +264,18 @@ p {
 
 
 @media (max-width: 1000px) {
+
+    .before-intro h1 {
+        font-size: 2vh;
+    }
+
+     .before-intro h2 {
+        font-size: 3vh;
+    }
+
+    .h1waversphere {
+        font-size: 6vh;
+    }
 
     .text-section {
         width: 90%;
