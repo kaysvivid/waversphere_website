@@ -9,7 +9,6 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: erode, Arial, Helvetica, sans-serif; /*find a backup font*/
     cursor: crosshair;
     user-select: none;
 }
@@ -22,6 +21,7 @@ body {
     background-color: #000000;
     color: white;
     overflow-x: hidden;
+    font-family: 'erode', Arial, Helvetica, sans-serif;
 }
 
 #music-btn {
